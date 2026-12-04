@@ -141,7 +141,7 @@ section { padding-block: 56px; border-top: 1px solid var(--line); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag { font-family: var(--mono); font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--lake-soft); color: var(--ink); }
 
-/* Pipeline (teratai) */
+/* Pipeline (OSS lakehouse) */
 .pipeline { overflow-x: auto; padding-bottom: 4px; }
 .pipeline ol { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 0; min-width: max-content; }
 .pipeline li { font-family: var(--mono); font-size: 12.5px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); white-space: nowrap; }
@@ -370,11 +370,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
           <article class="proj">
             <div class="proj-head">
-              <h4>Teratai lakehouse</h4>
+              <h4>OSS lakehouse</h4>
               <a class="repo" href="https://github.com/snek5/teratai" target="_blank" rel="noopener">snek5/teratai ↗</a>
             </div>
             <p class="what">Built for larger data volumes, a fully open-source lakehouse that starts with one <code>docker compose up</code>. It runs Spark on Apache Iceberg tables stored in S3-compatible object storage, with dbt models layered from staging through intermediate and marts to analytics, orchestrated by Airflow through Cosmos.</p>
-            <div class="pipeline" aria-label="Teratai data flow">
+            <div class="pipeline" aria-label="OSS lakehouse data flow">
               <ol>
                 <li>Source data</li><li class="arrow" aria-hidden="true">→</li>
                 <li>Airflow + Cosmos</li><li class="arrow" aria-hidden="true">→</li>
