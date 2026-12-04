@@ -157,6 +157,20 @@ section { padding-block: 56px; border-top: 1px solid var(--line); }
 .mini li { font-size: 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
 .mini li span { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); }
 
+/* Screenshot gallery */
+.shots { display: grid; grid-template-columns: 1fr 2fr; gap: 16px 12px; margin: 0; align-items: start; }
+.shots figure { margin: 0; display: grid; gap: 6px; min-width: 0; }
+.shots figure.wide { grid-column: 1 / -1; }
+.shots a { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #181818; }
+.shots a:hover { border-color: var(--lake); }
+.shots img { display: block; width: 100%; height: auto; }
+.shots figcaption { font-size: 13px; color: var(--muted); }
+.stats { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 12px 0; border-block: 1px solid var(--line); }
+.stats div { display: grid; }
+.stats b { font-family: var(--display); font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stats span { font-size: 12.5px; color: var(--muted); }
+@media (max-width: 600px) { .shots { grid-template-columns: 1fr; } }
+
 .offered { padding: 18px 20px; border: 1.5px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: 15px; }
 .offered strong { color: var(--ink); }
 
@@ -323,10 +337,43 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
           <article class="proj feature">
             <div class="proj-head">
+              <h4>Logistics operations data platform</h4>
+              <a class="repo" href="https://github.com/snek5/logistics_operations_warehouse" target="_blank" rel="noopener">snek5/logistics_operations_warehouse ↗</a>
+            </div>
+            <p class="what">The full ladder for a trucking company in one <code>docker compose up</code>. Fourteen raw CSV exports covering loads, trips, drivers, fleet, fuel, maintenance and safety are loaded into a PostgreSQL warehouse, modelled with dbt, and served to two consumers: a dashboard for the monthly management report and notebooks for the questions behind it.</p>
+            <div class="stats" aria-label="Project figures">
+              <div><b>85,410</b><span>trips modelled, 2022–2024</span></div>
+              <div><b>7 + 5</b><span>dimensions and fact tables</span></div>
+              <div><b>4</b><span>business datamarts</span></div>
+              <div><b>169</b><span>dbt models and tests per build</span></div>
+            </div>
+            <div class="shots">
+              <figure class="wide">
+                <a href="assets/logistics-dashboard.webp" target="_blank" rel="noopener"><img src="assets/logistics-dashboard.webp" alt="Logistics Operations dashboard showing 2024 loads, revenue, contribution margin, revenue per mile and on-time delivery against the prior year, with monthly revenue versus fuel cost and loads by booking type" width="1481" height="796" loading="lazy"></a>
+                <figcaption>Reporting: the Streamlit dashboard, with tabs for lanes and customers, fleet, drivers and safety.</figcaption>
+              </figure>
+              <figure>
+                <a href="assets/logistics-lineage.webp" target="_blank" rel="noopener"><img src="assets/logistics-lineage.webp" alt="dbt lineage: fct_trips, fct_maintenance_events, dim_truck and dim_date feed the fleet_truck_monthly datamart" width="750" height="580" loading="lazy"></a>
+                <figcaption>Platform: dbt lineage from core facts and dimensions into the fleet datamart.</figcaption>
+              </figure>
+              <figure>
+                <a href="assets/logistics-notebook.webp" target="_blank" rel="noopener"><img src="assets/logistics-notebook.webp" alt="Notebook charts: fuel efficiency against driver experience, and a histogram of incidents per million miles" width="1066" height="410" loading="lazy"></a>
+                <figcaption>Analytics: does driver experience improve fuel efficiency or safety? Hardly, in this data.</figcaption>
+              </figure>
+            </div>
+            <dl>
+              <dt>Approach</dt><dd>DuckDB lands the files as-is, and all business logic lives in tested dbt SQL: staging, intermediate, a Kimball star schema, then one datamart each for operations, fleet, drivers and safety. Reconciliation tests prove the rebuilt monthly driver and truck figures match the source system's own totals.</dd>
+              <dt>Finding</dt><dd>Lane margin is driven by the rate charged, not distance. Margin falls about 0.65 points for every 10-cent rise in diesel, because the fuel surcharge is a fixed rate per mile instead of tracking the pump price.</dd>
+            </dl>
+            <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">dbt</span><span class="tag">DuckDB</span><span class="tag">Streamlit</span><span class="tag">Jupyter</span><span class="tag">Docker Compose</span></div>
+          </article>
+
+          <article class="proj">
+            <div class="proj-head">
               <h4>Teratai lakehouse</h4>
               <a class="repo" href="https://github.com/snek5/teratai" target="_blank" rel="noopener">snek5/teratai ↗</a>
             </div>
-            <p class="what">A fully open-source lakehouse that starts with one <code>docker compose up</code>. It runs Spark on Apache Iceberg tables stored in S3-compatible object storage, with dbt models layered from staging through intermediate and marts to analytics, orchestrated by Airflow through Cosmos.</p>
+            <p class="what">Built for larger data volumes, a fully open-source lakehouse that starts with one <code>docker compose up</code>. It runs Spark on Apache Iceberg tables stored in S3-compatible object storage, with dbt models layered from staging through intermediate and marts to analytics, orchestrated by Airflow through Cosmos.</p>
             <div class="pipeline" aria-label="Teratai data flow">
               <ol>
                 <li>Source data</li><li class="arrow" aria-hidden="true">→</li>
