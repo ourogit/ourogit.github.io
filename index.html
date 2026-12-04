@@ -187,7 +187,8 @@ section { padding-block: 56px; border-top: 1px solid var(--line); }
 table.stack { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 560px; }
 table.stack th { text-align: left; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 10px 12px; border-bottom: 1.5px solid var(--ink); }
 table.stack td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-table.stack td:first-child { font-weight: 600; }
+table.stack td:first-child { font-weight: 600; white-space: nowrap; }
+table.stack td.tools { font-family: var(--mono); font-size: 13px; color: var(--muted); }
 .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
 .dot.now { background: var(--lake); } .dot.later { background: var(--lotus); } .dot.no { background: var(--muted); }
 
@@ -242,7 +243,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <div>
         <p class="eyebrow">Data automation · platforms · analytics for growing businesses</p>
         <h1 style="margin-top:14px">Turn the spreadsheets you already have into <em>reliable management information.</em></h1>
-        <p class="lede">I help medium-sized companies replace hours of manual Excel reporting with automated pipelines, dashboards and a clean data foundation, then build analytics on top of it when the data is ready.</p>
+        <p class="lede">I help growing businesses stop spending hours copying numbers between spreadsheets. Your reports arrive on time, your figures agree with each other, and you get clear answers to questions about your business.</p>
         <div class="cta">
           <a class="btn primary" href="https://calendar.proton.me/bookings#KDkkR8Dq1v7ubDOzJJPertcsSgXcvsU6z6hkLEmVGyU=" target="_blank" rel="noopener">Book a call</a>
           <a class="btn ghost" href="#work">See the work</a>
@@ -251,8 +252,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <div>
         <div class="stairs" role="list" aria-label="Service ladder">
           <a role="listitem" href="#l1"><b>L1</b><span>Automation</span></a>
-          <a role="listitem" href="#l2"><b>L2</b><span>Reporting &amp; BI</span></a>
-          <a role="listitem" href="#l3"><b>L3</b><span>Data Platform</span></a>
+          <a role="listitem" href="#l2"><b>L2</b><span>Reporting</span></a>
+          <a role="listitem" href="#l3"><b>L3</b><span>Data foundation</span></a>
           <a role="listitem" href="#l4"><b>L4</b><span>Analytics</span></a>
           <a role="listitem" href="#l5"><b>L5</b><span>AI</span></a>
         </div>
@@ -268,7 +269,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           <p class="eyebrow">Selected work</p>
           <h2 style="margin-top:8px">Proof at each step of the ladder</h2>
         </div>
-        <p>Every project below is public on GitHub. They are grouped by the kind of problem they solve, from day-one reporting through to optimisation models.</p>
+        <p>Every project below is public on GitHub. They are grouped by the kind of problem they solve, from your first automated report through to deeper analysis.</p>
       </div>
 
       <!-- L1 -->
@@ -279,8 +280,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           <span class="value">Save time, cut repetitive work</span>
         </div>
         <div class="level-body">
-          <p class="scope">Excel and CSV consolidation, scheduled reports, email delivery, document generation, notifications and API integrations.</p>
-          <div class="offered"><strong>Built per engagement.</strong> Automation work lives in client repositories, so there is no public example here. A typical first project: the weekly report someone assembles by hand from four spreadsheets, rebuilt to arrive in their inbox every Monday at 8am.</div>
+          <p class="scope">Combining spreadsheets automatically, reports that send themselves, documents generated from your data, and alerts when something needs attention.</p>
+          <div class="offered"><strong>Built per engagement.</strong> Automation work belongs to each client, so there is no public example here. A typical first project: the weekly report someone assembles by hand from four spreadsheets, rebuilt to arrive in their inbox every Monday at 8am.</div>
         </div>
       </div>
 
@@ -288,21 +289,21 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <div class="level" id="l2">
         <div class="level-tag">
           <span class="num">Level 2</span>
-          <h3>Reporting &amp; BI</h3>
+          <h3>Reporting</h3>
           <span class="value">Visibility, faster decisions</span>
         </div>
         <div class="level-body">
-          <p class="scope">KPI definitions, management and operational reports, historical comparisons and dashboards.</p>
+          <p class="scope">Agreeing which numbers matter, then turning them into management reports and dashboards that compare this month with last month and last year.</p>
 
           <article class="proj">
             <div class="proj-head">
               <h4>Revenue analysis for a legal practice</h4>
               <a class="repo" href="https://github.com/snek5/4gia-datachallenge" target="_blank" rel="noopener">snek5/4gia-datachallenge ↗</a>
             </div>
-            <p class="what">A real-world business brief from the Data Analyst Accelerator Programme run by Gen Infiniti Academy, Singapore. The firm's data came as Excel workbooks: fee apportionment, monthly cost-to-company and billable hours per lawyer.</p>
+            <p class="what">A real business brief from the Data Analyst Accelerator Programme run by Gen Infiniti Academy, Singapore. The firm kept its numbers in three separate Excel workbooks: how fees were shared out, what each lawyer cost per month, and the hours each lawyer billed.</p>
             <dl>
-              <dt>Questions</dt><dd>Which strategies reach the revenue target? Are lawyers meeting KPI? Which case types bring in the most revenue, and who is best placed to take them? Do hours worked correlate with apportioned fees?</dd>
-              <dt>Delivered</dt><dd>A notebook report that joins the three sources and answers each question for partners, plus a reusable Python script.</dd>
+              <dt>Questions</dt><dd>How can the firm reach its revenue target? Are lawyers meeting their targets? Which types of case bring in the most money, and who is best placed to take them? Does working more hours actually earn more fees?</dd>
+              <dt>Delivered</dt><dd>One report for the partners that brings the three workbooks together and answers each question, plus a tool to rerun it on new data.</dd>
             </dl>
             <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Excel sources</span><span class="tag">KPI analysis</span></div>
           </article>
@@ -312,7 +313,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
               <h4>Exploratory analysis series</h4>
               <a class="repo" href="https://github.com/snek5/data_analysis_science_projects" target="_blank" rel="noopener">snek5/data_analysis_science_projects ↗</a>
             </div>
-            <p class="what">Five guided analyses, mostly Python with one in SQL, covering cleaning, aggregation and charting on public datasets.</p>
+            <p class="what">Five short studies on public data, each one taking messy raw data, tidying it up and turning it into charts that answer a question.</p>
             <ul class="mini">
               <li><span>01 · Python</span>Netflix movie durations over time</li>
               <li><span>02 · Python</span>GitHub history of the Scala language</li>
@@ -329,41 +330,41 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <div class="level" id="l3">
         <div class="level-tag">
           <span class="num">Level 3</span>
-          <h3>Data Platform</h3>
+          <h3>Data foundation</h3>
           <span class="value">One dependable source of truth</span>
         </div>
         <div class="level-body">
-          <p class="scope">Ingesting ERP, Excel, CSV, API and database sources into one layer with storage, transformation, quality checks and history.</p>
+          <p class="scope">Bringing the data from your accounting system, spreadsheets and other software into one trusted place, checked for errors and kept with its full history.</p>
 
           <article class="proj feature">
             <div class="proj-head">
               <h4>Logistics operations data platform</h4>
               <a class="repo" href="https://github.com/snek5/logistics_operations_warehouse" target="_blank" rel="noopener">snek5/logistics_operations_warehouse ↗</a>
             </div>
-            <p class="what">The full ladder for a trucking company in one <code>docker compose up</code>. Fourteen raw CSV exports covering loads, trips, drivers, fleet, fuel, maintenance and safety are loaded into a PostgreSQL warehouse, modelled with dbt, and served to two consumers: a dashboard for the monthly management report and notebooks for the questions behind it.</p>
+            <p class="what">Every step of the ladder for a trucking company. Its data was spread across fourteen separate files covering deliveries, trips, drivers, trucks, fuel, repairs and safety. I brought them into one central database, cleaned them up and checked them, then built a management dashboard on top and dug into the questions the dashboard raised.</p>
             <div class="stats" aria-label="Project figures">
-              <div><b>85,410</b><span>trips modelled, 2022–2024</span></div>
-              <div><b>7 + 5</b><span>dimensions and fact tables</span></div>
-              <div><b>4</b><span>business datamarts</span></div>
-              <div><b>169</b><span>dbt models and tests per build</span></div>
+              <div><b>14</b><span>separate files brought together</span></div>
+              <div><b>85,410</b><span>trips covered, 2022 to 2024</span></div>
+              <div><b>4</b><span>areas reported: operations, fleet, drivers, safety</span></div>
+              <div><b>169</b><span>automatic checks every time the data refreshes</span></div>
             </div>
             <div class="shots">
               <figure class="wide">
                 <a href="assets/logistics-dashboard.webp" target="_blank" rel="noopener"><img src="assets/logistics-dashboard.webp" alt="Logistics Operations dashboard showing 2024 loads, revenue, contribution margin, revenue per mile and on-time delivery against the prior year, with monthly revenue versus fuel cost and loads by booking type" width="1481" height="796" loading="lazy"></a>
-                <figcaption>Reporting: the Streamlit dashboard, with tabs for lanes and customers, fleet, drivers and safety.</figcaption>
+                <figcaption>The management dashboard: this year against last year, with pages for routes and customers, trucks, drivers and safety.</figcaption>
               </figure>
               <figure>
                 <a href="assets/logistics-lineage.webp" target="_blank" rel="noopener"><img src="assets/logistics-lineage.webp" alt="dbt lineage: fct_trips, fct_maintenance_events, dim_truck and dim_date feed the fleet_truck_monthly datamart" width="750" height="580" loading="lazy"></a>
-                <figcaption>Platform: dbt lineage from core facts and dimensions into the fleet datamart.</figcaption>
+                <figcaption>Behind the scenes: trip, repair, truck and calendar data combined into one monthly truck report, so every figure can be traced to its source.</figcaption>
               </figure>
               <figure>
                 <a href="assets/logistics-notebook.webp" target="_blank" rel="noopener"><img src="assets/logistics-notebook.webp" alt="Notebook charts: fuel efficiency against driver experience, and a histogram of incidents per million miles" width="1066" height="410" loading="lazy"></a>
-                <figcaption>Analytics: does driver experience improve fuel efficiency or safety? Hardly, in this data.</figcaption>
+                <figcaption>Digging deeper: do more experienced drivers use less fuel or have fewer accidents? In this data, hardly at all.</figcaption>
               </figure>
             </div>
             <dl>
-              <dt>Approach</dt><dd>DuckDB lands the files as-is, and all business logic lives in tested dbt SQL: staging, intermediate, a Kimball star schema, then one datamart each for operations, fleet, drivers and safety. Reconciliation tests prove the rebuilt monthly driver and truck figures match the source system's own totals.</dd>
-              <dt>Finding</dt><dd>Lane margin is driven by the rate charged, not distance. Margin falls about 0.65 points for every 10-cent rise in diesel, because the fuel surcharge is a fixed rate per mile instead of tracking the pump price.</dd>
+              <dt>Why trust it</dt><dd>The business rules, such as what counts as revenue or an on-time delivery, are written down once and applied the same way everywhere. Every refresh checks the figures still add up to the company's own monthly totals.</dd>
+              <dt>What it found</dt><dd>Which routes make money depends on the price charged, not the distance driven. Profit margin also drops about 0.65 points for every 10-cent rise in diesel, because the fuel surcharge customers pay is fixed instead of following the pump price. That is a pricing change worth making.</dd>
             </dl>
             <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">dbt</span><span class="tag">DuckDB</span><span class="tag">Streamlit</span><span class="tag">Jupyter</span><span class="tag">Docker Compose</span></div>
           </article>
@@ -373,21 +374,19 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
               <h4>OSS lakehouse</h4>
               <a class="repo" href="https://github.com/snek5/teratai" target="_blank" rel="noopener">snek5/teratai ↗</a>
             </div>
-            <p class="what">Built for larger data volumes, a fully open-source lakehouse that starts with one <code>docker compose up</code>. It runs Spark on Apache Iceberg tables stored in S3-compatible object storage, with dbt models layered from staging through intermediate and marts to analytics, orchestrated by Airflow through Cosmos.</p>
+            <p class="what">The same idea, built for businesses with much more data. It collects data on a schedule, cleans it, and stores it so it can grow from thousands of records to billions. It is built entirely from free, open-source software, so there are no licence fees and you are never tied to one supplier.</p>
             <div class="pipeline" aria-label="OSS lakehouse data flow">
               <ol>
-                <li>Source data</li><li class="arrow" aria-hidden="true">→</li>
-                <li>Airflow + Cosmos</li><li class="arrow" aria-hidden="true">→</li>
-                <li class="hl">dbt models</li><li class="arrow" aria-hidden="true">→</li>
-                <li>Spark Thrift</li><li class="arrow" aria-hidden="true">→</li>
-                <li>Iceberg REST catalog</li><li class="arrow" aria-hidden="true">→</li>
-                <li class="hl">MinIO warehouse</li><li class="arrow" aria-hidden="true">→</li>
-                <li>Analytics</li>
+                <li>Your systems</li><li class="arrow" aria-hidden="true">→</li>
+                <li>Collected on a schedule</li><li class="arrow" aria-hidden="true">→</li>
+                <li class="hl">Cleaned and checked</li><li class="arrow" aria-hidden="true">→</li>
+                <li class="hl">Central data store</li><li class="arrow" aria-hidden="true">→</li>
+                <li>Reports and analysis</li>
               </ol>
             </div>
             <dl>
-              <dt>Services</dt><dd>PostgreSQL 15 as the Iceberg metadata catalog, MinIO with an auto-created warehouse bucket, an Iceberg REST catalog, one Spark master with two workers, and a Thrift server for SQL and JDBC clients.</dd>
-              <dt>Why it matters</dt><dd>It is the reference design for the larger end of the platform tier: every component is swappable and nothing is locked to a vendor.</dd>
+              <dt>When it fits</dt><dd>When spreadsheets and a single database start to slow down, or when several departments need the same data at once.</dd>
+              <dt>Why it matters</dt><dd>Every part can be swapped or upgraded on its own, so the setup grows with the business instead of being replaced.</dd>
             </dl>
             <div class="tags"><span class="tag">Apache Spark</span><span class="tag">Apache Iceberg</span><span class="tag">dbt</span><span class="tag">Airflow / Cosmos</span><span class="tag">MinIO</span><span class="tag">PostgreSQL</span><span class="tag">Docker Compose</span></div>
           </article>
@@ -402,18 +401,17 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           <span class="value">Better decisions from clean history</span>
         </div>
         <div class="level-body">
-          <p class="scope">Forecasting, segmentation, risk and optimisation models, chosen for how well a manager can understand and act on them.</p>
+          <p class="scope">Forecasts, customer groupings, risk scores and "what's the best mix" calculations, built so a manager can understand them and act on them.</p>
 
           <article class="proj">
             <div class="proj-head">
               <h4>When will an employee leave?</h4>
               <a class="repo" href="https://github.com/snek5/kaggle_employee_attrition" target="_blank" rel="noopener">snek5/kaggle_employee_attrition ↗</a>
             </div>
-            <p class="what">Most attrition models predict <em>whether</em> someone resigns. This one treats tenure as time-to-event data, so HR can see how retention decays over time and which factors speed it up or slow it down. Built on the IBM HR Analytics dataset.</p>
-            <div class="formula">Ŝ(t) = ∏<sub>tᵢ ≤ t</sub> (1 − dᵢ / nᵢ)<small>Kaplan–Meier estimate of the share of staff still employed at tenure t.</small></div>
+            <p class="what">Most staff-turnover studies only ask <em>whether</em> someone will resign. This one asks <em>when</em>, so HR can see how many people typically stay after one, three or five years, and which factors make people leave sooner or stay longer. Built on IBM's sample HR dataset.</p>
             <dl>
-              <dt>Methods</dt><dd>PCA to collapse correlated pay and seniority variables, Kaplan–Meier curves with log-rank tests, a log-normal accelerated failure time model and Cox proportional hazards, compared by AIC.</dd>
-              <dt>Output</dt><dd>Hazard ratios and tenure effects a manager can read directly, plus retention recommendations.</dd>
+              <dt>Approach</dt><dd>Statistical methods borrowed from medical research, which are good at measuring how long something lasts. Every result can be explained, with no black box.</dd>
+              <dt>Output</dt><dd>Plain statements a manager can act on, such as "this group is twice as likely to leave", plus recommendations for keeping staff.</dd>
             </dl>
             <div class="tags"><span class="tag">lifelines</span><span class="tag">scikit-learn</span><span class="tag">Survival analysis</span><span class="tag">PCA</span></div>
           </article>
@@ -423,11 +421,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
               <h4>Portfolio Optimizer v2</h4>
               <a class="repo" href="https://github.com/snek5/mvo" target="_blank" rel="noopener">snek5/mvo ↗</a>
             </div>
-            <p class="what">An interactive Streamlit app for allocating across a basket of assets. The optimisation engine is a standalone Python library, kept separate from the interface so it can be reused in other projects.</p>
-            <div class="formula">max<sub>w</sub> &nbsp;wᵀμ − (λ/2)·wᵀΣw &nbsp; s.t. Σwᵢ = 1<small>Markowitz utility, solved as a convex problem with CVXPY and the ECOS solver.</small></div>
+            <p class="what">An interactive web app that works out how to split money across a set of investments to get the best return for the risk you are willing to take. The same kind of calculation decides the best product mix, stock levels or budget split.</p>
             <dl>
-              <dt>Features</dt><dd>Maximum Sharpe and minimum variance portfolios, efficient frontier, Monte Carlo simulation, Black–Litterman views, allocation limits and a rebalancing calculator.</dd>
-              <dt>Ships as</dt><dd>A Docker image, ready to deploy.</dd>
+              <dt>Features</dt><dd>Finds the lowest-risk mix and the best return for the risk, shows the trade-off between risk and return on a chart, lets you add your own views on the market, respects limits you set, and tells you what to buy or sell to rebalance.</dd>
+              <dt>Ships as</dt><dd>A ready-to-run app that can be hosted for your team.</dd>
             </dl>
             <div class="tags"><span class="tag">CVXPY</span><span class="tag">Streamlit</span><span class="tag">NumPy</span><span class="tag">Docker</span><span class="tag">Optimisation</span></div>
           </article>
@@ -442,7 +439,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
           <span class="value">Once the foundation is ready</span>
         </div>
         <div class="level-body">
-          <p class="scope">Asking questions of your data in plain language, operational summaries and smarter exception handling.</p>
+          <p class="scope">Asking questions of your data in everyday language, automatic summaries of what happened this week, and flagging unusual activity.</p>
           <div class="offered"><strong>Introduced when the data supports it.</strong> AI is only as good as the data under it, so it comes after levels 1 to 4 are in place. Until then I use AI internally to triage support requests and speed up delivery, which keeps your costs down.</div>
         </div>
       </div>
@@ -459,10 +456,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
         <p>A long-term partner should stay useful as your data matures, without selling you infrastructure before you need it.</p>
       </div>
       <div class="principles">
-        <div class="principle"><h3>You pay for outcomes</h3><p>Hours of manual reporting removed and decisions made sooner. The infrastructure is how it gets done, not what you buy.</p></div>
-        <div class="principle"><h3>The simplest thing that works</h3><p>A scheduled script and a PostgreSQL table often beat a cluster. Spark, Airflow and dbt arrive only when your requirements call for them.</p></div>
-        <div class="principle"><h3>Your data stays separate</h3><p>Each client gets an isolated database, storage and services. No shared tables with other customers.</p></div>
-        <div class="principle"><h3>Supported after launch</h3><p>Monthly maintenance covers monitoring, fixes and small changes, so reports keep arriving when a source file changes shape.</p></div>
+        <div class="principle"><h3>You pay for outcomes</h3><p>Hours of manual reporting removed and decisions made sooner. The technology is how it gets done, not what you are buying.</p></div>
+        <div class="principle"><h3>The simplest thing that works</h3><p>A small automated job and one well-organised database often do the work of an expensive system. Bigger tools come in only when your business needs them.</p></div>
+        <div class="principle"><h3>Your data stays separate</h3><p>Each client's data is kept completely separate, and never shared with or stored alongside another customer's.</p></div>
+        <div class="principle"><h3>Supported after launch</h3><p>Monthly maintenance covers monitoring, fixes and small changes, so reports keep arriving even when a spreadsheet's layout changes.</p></div>
       </div>
     </div>
   </section>
@@ -471,21 +468,21 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow">Tooling</p>
-          <h2 style="margin-top:8px">What I reach for, and when</h2>
+          <p class="eyebrow">What a project involves</p>
+          <h2 style="margin-top:8px">From your files to your decisions</h2>
         </div>
-        <p>A standard delivery setup keeps each project cheaper than the last. Heavier tools are on the shelf for when they earn their place.</p>
+        <p>Every project follows the same steps, which keeps costs predictable. The tool names are listed for your IT team; you don't need to know them.</p>
       </div>
       <div class="stack-wrap">
         <table class="stack">
-          <thead><tr><th>Layer</th><th><span class="dot now"></span>Default</th><th><span class="dot later"></span>When needed</th></tr></thead>
+          <thead><tr><th>Step</th><th>What happens</th><th>Tools used</th></tr></thead>
           <tbody>
-            <tr><td>Ingestion</td><td>Python loaders for Excel, CSV, email attachments, APIs and databases</td><td>Airflow orchestration</td></tr>
-            <tr><td>Storage</td><td>PostgreSQL, S3-compatible object storage</td><td>Iceberg lakehouse, DuckDB</td></tr>
-            <tr><td>Transformation</td><td>SQL in raw → staging → core → analytics layers</td><td>dbt, Spark</td></tr>
-            <tr><td>Reporting</td><td>Scheduled PDF and email reports, web dashboards</td><td>Self-service BI</td></tr>
-            <tr><td>Analytics</td><td>pandas, scikit-learn, statistical models</td><td>Forecasting and optimisation services</td></tr>
-            <tr><td>Delivery</td><td>Docker, GitHub CI/CD, managed hosting, logging and monitoring</td><td>Dedicated environments per client</td></tr>
+            <tr><td>Collect</td><td>Your spreadsheets, email attachments, accounting and other systems are gathered automatically</td><td class="tools">Python, Airflow</td></tr>
+            <tr><td>Store</td><td>Everything goes into one secure database, with its full history kept</td><td class="tools">PostgreSQL, DuckDB, Iceberg</td></tr>
+            <tr><td>Clean and check</td><td>Figures are tidied, business rules applied once, and errors caught before anyone sees them</td><td class="tools">SQL, dbt</td></tr>
+            <tr><td>Report</td><td>Reports arrive by email or PDF on schedule, and dashboards are always up to date</td><td class="tools">Streamlit, BI dashboards</td></tr>
+            <tr><td>Analyse</td><td>Forecasts and deeper questions answered from the same trusted data</td><td class="tools">pandas, scikit-learn</td></tr>
+            <tr><td>Look after</td><td>Hosted, monitored and fixed when something changes</td><td class="tools">Docker, GitHub, managed hosting</td></tr>
           </tbody>
         </table>
       </div>
